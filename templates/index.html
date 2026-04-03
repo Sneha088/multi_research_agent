@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent Research System</title>
+  <meta name="description" content="Autonomous AI research system powered by Groq LLaMA3 — searches, reads, and synthesizes academic papers into polished reports." />
+  <link rel="stylesheet" href="/static/style_research.css?v=4" />
+  <!-- marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ─────────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">🤖</div>
+      <div class="logo-text">
+        <h1>Multi-Agent Research System</h1>
+        <span>Powered by Groq LLaMA3 · ArXiv · Semantic Scholar</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <div class="dot"></div>
+      Autonomous AI Pipeline
+    </div>
+  </header>
+
+  <!-- ── Main Layout ─────────────────────────────── -->
+  <div class="main">
+
+    <!-- ── Sidebar ─────────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- Search Form -->
+      <div class="sidebar-section">
+        <div class="section-title">Research Query</div>
+        <form class="search-form" id="search-form">
+          <label class="search-label" for="query-input">Enter a topic to investigate:</label>
+          <textarea
+            id="query-input"
+            class="search-input"
+            placeholder="e.g. quantum computing applications in drug discovery"
+            rows="4"
+            required
+          ></textarea>
+          <button type="submit" class="run-btn" id="run-btn">
+            <div class="btn-spinner"></div>
+            <span class="btn-text">🚀 Run Research</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Pipeline Steps -->
+      <div class="sidebar-section">
+        <div class="section-title">Pipeline Steps</div>
+        <div class="steps-list" id="steps-list">
+          <!-- Built by JS -->
+        </div>
+      </div>
+
+      <!-- Past Reports -->
+      <div class="sidebar-section">
+        <div class="section-title">Past Reports</div>
+        <div class="reports-list" id="reports-list">
+          <p class="no-reports">No past reports yet.<br>Run a query to get started!</p>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── Content Area ────────────────────────────── -->
+    <div class="content">
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="live">📡 Live Feed</button>
+        <button class="tab-btn" data-tab="report">📄 Report</button>
+      </div>
+
+      <!-- Tab: Live Feed -->
+      <div class="tab-panels">
+        <div class="tab-panel active" id="tab-live">
+
+          <!-- Idle state -->
+          <div id="idle-state" class="idle-state">
+            <div class="idle-icon">🔬</div>
+            <div class="idle-title">Ready to Research</div>
+            <div class="idle-subtitle">
+              Type a query in the sidebar and hit <strong>Run Research</strong>.<br>
+              The AI pipeline will search papers, synthesize findings, and generate a full report — all in real time.
+            </div>
+          </div>
+
+          <!-- Running state (log terminal) -->
+          <div id="running-state" style="display:none;">
+            <div class="section-title" style="margin-bottom:14px;">🔴 Live Pipeline Log</div>
+            <div class="log-terminal" id="log-panel">
+              <!-- Log lines appended by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tab: Report -->
+        <div class="tab-panel" id="tab-report">
+
+          <!-- No report yet -->
+          <div id="idle-state-report" class="idle-state" style="display:none;">
+            <div class="idle-icon">📄</div>
+            <div class="idle-title">No Report Yet</div>
+            <div class="idle-subtitle">Run a research query to generate a report.</div>
+          </div>
+
+          <!-- Report section -->
+          <div id="report-section" style="display:none;">
+            <div class="report-header">
+              <div class="report-meta">
+                <div class="meta-badge score" id="badge-score">⭐ Score: –</div>
+                <div class="meta-badge papers" id="badge-papers">📄 – papers</div>
+              </div>
+              <div class="report-actions">
+                <button class="action-btn" id="copy-btn">📋 Copy</button>
+                <button class="action-btn" id="download-btn">⬇️ Download .md</button>
+              </div>
+            </div>
+            <div class="score-meter">
+              <span class="score-label">Quality Score</span>
+              <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+              <span class="score-num" id="score-num">0/10</span>
+            </div>
+            <div class="report-body" id="report-body">
+              <!-- Markdown rendered here -->
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /tab-panels -->
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- Toasts -->
+<div class="toasts" id="toasts"></div>
+
+<script src="/static/app_research.js?v=5"></script>
+</body>
+</html>
